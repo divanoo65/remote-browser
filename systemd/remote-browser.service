@@ -1,0 +1,15 @@
+[Unit]
+Description=Remote Browser (Xvfb + Chrome/Openbox + noVNC)
+After=network.target
+
+[Service]
+Type=simple
+Environment=NOVNC_PORT=1004
+ExecStart=/usr/local/bin/remote-browser-watchdog.sh
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
